@@ -1,43 +1,39 @@
 #include <stdio.h>
-#define MAX_INDEX 15
-#define True 1
-#define False 0
 
-typedef char boolean;
+typedef char bool;
+const bool true = 1;
+const bool false = 0;
 
-int arr[15],
-	result, n;
+#define MAX_IDX 15
 
-void back(int placed)
-{
-	if (placed == n)
-	{
-		result++;
-		return;
+int placed[MAX_IDX + 1];
+
+int backtrack(int row, int n) {
+	if (row == n) {
+		return 1;
 	}
-	for (int i = 0; i < n; i++)
-	{
-		boolean canPlace = True;
-		for (int a = 0; a < placed; a++)
-			if (placed - a == i - arr[a] || a - placed == i - arr[a] || i == arr[a])
-			{
-				canPlace = False;
+
+	int count = 0;
+	for (int i = 0; i < n; ++i) {
+		bool is_safe = true;
+		for (int j = 0; j < row; j++) {
+			if (placed[j] == i || placed[j] - j == i - row || placed[j] + j == i + row) {
+				is_safe = false;
 				break;
 			}
-		if (canPlace)
-		{
-			arr[placed] = i;
-			back(placed + 1);
-			arr[placed] = 0;
+		}
+		if (is_safe) {
+			placed[row] = i;
+			count += backtrack(row + 1, n);
+			placed[row] = 0;
 		}
 	}
-	return result;
+	return count;
 }
 
-int main()
-{
+int main() {
+	int n;
 	scanf("%d", &n);
-	back(0);
-	printf("%d", result);
+	printf("%d", backtrack(0, n));
 	return 0;
 }

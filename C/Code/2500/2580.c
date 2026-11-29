@@ -10,7 +10,7 @@ void back(int arr[][9], int* getResult) {
 		int boolean = 0;
 		for (int j = 0; j < 9; j++) {
 			if (!temparr[i][j]) {
-				int tarr[10] = { 0 };
+				int tarr[10] = {0};
 				for (int a = 0; a < 9; a++)
 					tarr[arr[i][a]] = 1;
 				for (int a = 0; a < 9; a++)
